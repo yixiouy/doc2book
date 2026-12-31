@@ -1,6 +1,16 @@
 # doc2book
 
-[中文](#中文) · [English](#english)
+[中文](#中文) · [English](#english) · [预览 / Preview](#preview)
+
+<a id="preview"></a>
+## 预览 / Preview
+
+以下截图取自中英文书样例 PDF（`out/book.pdf`、`out/book-en.pdf`）：封面与第二章首页。
+
+| 中文书 | English book |
+|---|---|
+| <img src="screenshots/book-zh-cover.png" width="300" alt="中文书封面"> | <img src="screenshots/book-en-cover.png" width="300" alt="English book cover"> |
+| <img src="screenshots/book-zh-chapter.png" width="300" alt="中文书第二章首页"> | <img src="screenshots/book-en-chapter.png" width="300" alt="English book chapter 2 opening"> |
 
 ## 中文
 
@@ -94,6 +104,7 @@ doc2book/
 ├─ fonts/      随项目携带的中文字体与许可
 ├─ docs/       放你自己的文档（不提交）
 ├─ out/        构建出的 PDF
+├─ screenshots/ README 截图
 └─ LICENSE / THIRD_PARTY_NOTICES.md
 ```
 
@@ -210,6 +221,7 @@ doc2book/
 ├─ fonts/      Bundled Chinese fonts and licenses
 ├─ docs/       Put your own documents here (not committed)
 ├─ out/        Built PDFs
+├─ screenshots/ README screenshots
 └─ LICENSE / THIRD_PARTY_NOTICES.md
 ```
 
