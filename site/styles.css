@@ -62,6 +62,9 @@ body.sidebar-collapsed .panel { margin-left: -336px; }
 .brand { margin-bottom: 6px; }
 .brand h1 { font-size: 20px; letter-spacing: .03em; }
 .sub { margin: 2px 0 10px; font-size: 11.5px; color: #71706a; }
+.brand-link { margin: -6px 0 10px; font-size: 11px; }
+.brand-link a { color: #8a2f2f; text-decoration: none; border-bottom: 1px solid rgba(138, 47, 47, .25); }
+.brand-link a:hover { border-bottom-color: #8a2f2f; }
 details.sec { border-top: 1px solid #eceae4; }
 details.sec:last-of-type { border-bottom: 1px solid #eceae4; }
 details.sec > summary { padding: 9px 2px; font-size: 12px; letter-spacing: .04em; color: #3a3935; }

@@ -10,6 +10,7 @@ const I18N = {
   zh: {
     pageTitle: 'doc2book · Word 排成书',
     subtitle: '把 Word / Markdown 排成书，预览后导出 PDF',
+    sourceLink: '源码与说明（GitHub）↗',
     secFiles: '文件', secLayout: '版式', secFonts: '字体', secSize: '字号与间距', secMargins: '页边距',
     dropHtml: '<strong>拖入 .docx / .md</strong>，或点击选择',
     noFile: '尚未选择文件',
@@ -58,6 +59,7 @@ const I18N = {
   en: {
     pageTitle: 'doc2book · Word to book',
     subtitle: 'Typeset Word / Markdown as a book, preview, then export PDF',
+    sourceLink: 'Source & docs (GitHub) ↗',
     secFiles: 'File', secLayout: 'Layout', secFonts: 'Fonts', secSize: 'Size & spacing', secMargins: 'Margins',
     dropHtml: '<strong>Drop a .docx / .md</strong>, or click to choose',
     noFile: 'No file selected',
