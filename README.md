@@ -5,6 +5,8 @@
 <a id="preview"></a>
 ## 预览 / Preview
 
+输入是一份 `.docx` 或 `.md` 文档，输出是套用书籍或论文主题排好版的 PDF（网页版也可以导出 Markdown）。Input: a `.docx` or `.md` document. Output: a PDF typeset in a book or paper theme (the web version can also export Markdown).
+
 以下截图取自英文书样例 PDF（`out/book-en.pdf`）：封面与第二章首页。中文书样例内容相同，只是按中文主题排版。
 
 | 封面 Cover | 第二章 Chapter 2 |
