@@ -53,6 +53,7 @@ const I18N = {
     emptyHint: '← 上传 Word 或 Markdown 文件开始',
     collapseSidebar: '收起侧边栏', expandSidebar: '展开侧边栏',
     hintHtml: '导出 PDF：浏览器打印对话框里目标选“另存为 PDF”，<b>边距选“默认”</b>并取消“页眉和页脚”（否则会多出浏览器加的页眉页脚）。<br>Word 里的引用块：用 Word 的“引用/Intense Quote”样式会自动变成 <code>&gt; 引用</code>；没有样式的内容可点「导出 Markdown」，自己加 <code>&gt; 引用</code>、<code>[^1]</code> 脚注、<code>#</code> 标题后再拖回来。<br>标题识别：按 Word 的“标题 N”样式或段落的大纲级别（outlineLvl）自动转成 h1–h6；字体框里可直接填系统字体名覆盖下拉选择。',
+    privacyNote: '文件仅在本地浏览器处理，不会上传到任何服务器；刷新或关闭页面后即丢弃。',
   },
   en: {
     pageTitle: 'doc2book · Word to book',
@@ -100,6 +101,7 @@ const I18N = {
     emptyHint: '← Upload a Word or Markdown file to start',
     collapseSidebar: 'Collapse sidebar', expandSidebar: 'Expand sidebar',
     hintHtml: 'Export PDF: in the browser print dialog choose “Save as PDF”, <b>set margins to “Default”</b> and turn off “Headers and footers”.<br>Quotes from Word: paragraphs using Word’s “Quote / Intense Quote” style become <code>&gt; quotes</code>; for unmarked text click “Export Markdown”, add <code>&gt; quotes</code>, <code>[^1]</code> footnotes or <code>#</code> headings, then drop it back.<br>Heading detection: Word “Heading N” styles or paragraph outline levels (outlineLvl) become h1–h6; the font fields accept a system font name to override the dropdown.',
+    privacyNote: 'Files are processed entirely in your browser and never uploaded anywhere; they are discarded when you refresh or close the page.',
   },
 };
 

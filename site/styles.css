@@ -85,6 +85,7 @@ input[type=checkbox] { accent-color: #8a2f2f; width: 13px; height: 13px; margin:
 .inline-check { font-size: 12px; }
 .status { margin: 10px 0 0; font-size: 11.5px; min-height: 1.4em; }
 .hint { font-size: 11px; color: #85837b; margin-top: 8px; line-height: 1.65; }
+.privacy { font-size: 11px; color: #85837b; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid #eceae4; line-height: 1.6; }
 
 /* 收起侧边栏按钮 */
 .sidebar-toggle {
