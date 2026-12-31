@@ -5,12 +5,11 @@
 <a id="preview"></a>
 ## 预览 / Preview
 
-以下截图取自中英文书样例 PDF（`out/book.pdf`、`out/book-en.pdf`）：封面与第二章首页。
+以下截图取自英文书样例 PDF（`out/book-en.pdf`）：封面与第二章首页。中文书样例内容相同，只是按中文主题排版。
 
-| 中文书 | English book |
+| 封面 Cover | 第二章 Chapter 2 |
 |---|---|
-| <img src="screenshots/book-zh-cover.png" width="300" alt="中文书封面"> | <img src="screenshots/book-en-cover.png" width="300" alt="English book cover"> |
-| <img src="screenshots/book-zh-chapter.png" width="300" alt="中文书第二章首页"> | <img src="screenshots/book-en-chapter.png" width="300" alt="English book chapter 2 opening"> |
+| <img src="screenshots/book-en-cover.png" width="300" alt="English book cover"> | <img src="screenshots/book-en-chapter.png" width="300" alt="English book chapter 2 opening"> |
 
 ## 中文
 
