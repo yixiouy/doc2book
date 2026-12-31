@@ -1,0 +1,559 @@
+/* ============================================================
+   书籍主题 · University Press 风格（中文为主，兼容英文）
+   开本 6in × 9in（152.4mm × 228.6mm）
+   正文 Noto Serif SC / 标题·页眉 Noto Sans SC
+   页眉：偶数页 = 页码(外) + 书名；奇数页 = 章名 + 页码(外)，8pt 无衬线
+   章首页无页眉；章从右页起，章题位于页顶约 28mm
+   ------------------------------------------------------------
+   所有版式参数集中在 :root 变量里，预设文件（presets/*.css）
+   或网页参数面板只需覆盖这些变量即可。
+   ============================================================ */
+
+@font-face {
+  font-family: "Noto Serif SC VF";
+  src: url("../fonts/NotoSerifSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Noto Sans SC VF";
+  src: url("../fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  /* 字体与颜色 */
+  --serif: "Noto Serif SC VF", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "Noto Sans SC VF", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --ink: #1c1b1a;
+  --ink-soft: #44443f;
+  --gray: #6f6f6a;
+  --hairline: #8c8c86;
+
+  /* 页面：开本与边距（inner = 订口，outer = 切口） */
+  --page-size: 152.4mm 228.6mm;
+  --page-w: 152.4mm;
+  --page-h: 228.6mm;
+  --margin-top: 24mm;
+  --margin-bottom: 22mm;
+  --margin-inner: 21mm;
+  --margin-outer: 20mm;
+
+  /* 页眉 / 页码 */
+  --header-size: 8pt;
+  --header-weight: 500;
+  --header-pad: 8mm;
+  --folio-size: 8.5pt;
+  --folio-weight: 500;
+  --folio-pad: 7mm;
+
+  /* 正文 */
+  --body-font-size: 10pt;
+  --body-line-height: 1.72;
+  --para-indent: 2em;
+  --blockquote-size: 9.6pt;
+  --blockquote-leading: 1.75;
+
+  /* 标题 */
+  --h1-size: 18pt;
+  --h1-weight: 500;
+  --h1-line-height: 1.5;
+  --h1-pad-top: 4mm;
+  --h1-pad-bottom: 14mm;
+  --h2-size: 11.5pt;
+  --h2-weight: 600;
+  --h3-size: 10pt;
+  --h3-weight: 600;
+  --h4-size: 10pt;
+
+  /* 封面 */
+  --cover-title-size: 26pt;
+  --cover-title-tracking: 0.14em;
+  --cover-subtitle-size: 11.5pt;
+  --cover-author-size: 10.5pt;
+  --cover-pad-top: 62mm;
+  --cover-author-bottom: 36mm;
+
+  /* 目录 */
+  --toc-title-size: 18pt;
+  --toc-title-tracking: 0.45em;
+  --toc-item-size: 10pt;
+  --toc-num-size: 11pt;
+  --toc-item-leading: 1.8;
+  --toc-item-gap: 1.3em;
+
+  /* 脚注 / 图注 / 表格 / 代码 */
+  --footnote-size: 8.4pt;
+  --footnote-leading: 1.55;
+  --figcaption-size: 8.4pt;
+  --table-size: 9pt;
+  --code-size: 0.86em;
+  --pre-size: 8.6pt;
+}
+
+/* ---------- 页面 ---------- */
+@page {
+  size: var(--page-size);
+  margin: var(--margin-top) var(--margin-outer) var(--margin-bottom) var(--margin-inner);
+
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* 左页（偶数页）：页码在外侧（左），书名在内侧（右） */
+@page :left {
+  margin-left: var(--margin-outer);
+  margin-right: var(--margin-inner);
+
+  @top-left { content: none; }
+  @top-right {
+    content: env(pub-title);
+    font-family: var(--sans);
+    font-size: var(--header-size);
+    font-weight: var(--header-weight);
+    color: var(--ink);
+    vertical-align: bottom;
+    padding-bottom: var(--header-pad);
+  }
+  @bottom-left {
+    content: counter(page);
+    font-family: var(--sans);
+    font-size: var(--folio-size);
+    font-weight: var(--folio-weight);
+    color: var(--ink);
+    vertical-align: top;
+    padding-top: var(--folio-pad);
+  }
+}
+
+/* 右页（奇数页）：章名在内侧（左），页码在外侧（右） */
+@page :right {
+  margin-left: var(--margin-inner);
+  margin-right: var(--margin-outer);
+
+  @top-left {
+    content: string(chapter-title);
+    font-family: var(--sans);
+    font-size: var(--header-size);
+    font-weight: var(--header-weight);
+    color: var(--ink);
+    vertical-align: bottom;
+    padding-bottom: var(--header-pad);
+  }
+  @top-right { content: none; }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--sans);
+    font-size: var(--folio-size);
+    font-weight: var(--folio-weight);
+    color: var(--ink);
+    vertical-align: top;
+    padding-top: var(--folio-pad);
+  }
+}
+
+/* 每份稿件的第一页（封面、各章章首页）：不显示页眉，保留地脚页码 */
+@page :nth(1) {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+}
+
+/* 自动插入的空白页：什么都不印 */
+@page :blank {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* 封面：满版自由布局 */
+@page cover {
+  margin: 0;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* 目录页：无页眉、无页码 */
+@page toc {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* ---------- 正文基础 ---------- */
+html {
+  font-family: var(--serif);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  color: var(--ink);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  text-spacing-trim: trim-start;      /* 行首标点挤压 */
+  hanging-punctuation: allow-end;     /* 行尾标点悬挂 */
+}
+
+body { margin: 0; }
+
+p {
+  margin: 0;
+  text-indent: var(--para-indent);
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+/* 标题后紧跟的段落不缩进（章首 / 节首） */
+h1 + p, h2 + p, h3 + p, h4 + p { text-indent: 0; }
+
+/* 强调：锁定在衬线字体内，避免回退到系统宋体 */
+strong, b {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+em, i {
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* ---------- 章首页标题 ---------- */
+h1:not(.cover-title):not(.toc-title) {
+  font-family: var(--sans);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: var(--h1-line-height);
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--ink);
+  margin: 0;
+  padding-top: var(--h1-pad-top);       /* 章题距页顶约 28mm */
+  padding-bottom: var(--h1-pad-bottom); /* 标题与正文之间留白 */
+  break-before: right;                  /* 章从右页（奇数页）起 */
+  string-set: chapter-title content(text);
+}
+
+/* ---------- 节标题 ---------- */
+h2 {
+  font-family: var(--sans);
+  font-size: var(--h2-size);
+  font-weight: var(--h2-weight);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  text-align: left;
+  margin: 1.7em 0 0.45em;
+  break-after: avoid;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: var(--h3-size);
+  font-weight: var(--h3-weight);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-align: left;
+  margin: 1.4em 0 0.3em;
+  break-after: avoid;
+}
+
+h4 {
+  font-family: var(--serif);
+  font-size: var(--h4-size);
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: left;
+  margin: 1.2em 0 0.2em;
+  break-after: avoid;
+}
+
+/* ---------- 引文（学术块引文：两侧缩进、无竖线） ---------- */
+blockquote {
+  margin: 1.1em 2em;
+  font-size: var(--blockquote-size);
+  line-height: var(--blockquote-leading);
+  text-align: justify;
+  color: #26251f;
+}
+
+blockquote p {
+  text-indent: 0;
+  margin: 0;
+}
+
+blockquote p + p { text-indent: var(--para-indent); }
+
+/* ---------- 列表 ---------- */
+ul, ol {
+  margin: 0.4em 0 0.6em;
+  padding-left: 2.2em;
+}
+
+li { margin: 0.05em 0; }
+li p { text-indent: 0; }
+
+/* ---------- 代码 ---------- */
+code, .code {
+  font-family: "Consolas", "SFMono-Regular", "Courier New", var(--serif), monospace;
+  font-size: var(--code-size);
+  padding: 0;
+}
+
+pre {
+  margin: 0.9em 0;
+  padding: 0.75em 0.9em;
+  background: #f6f5f0;
+  border: 0.5pt solid #dedcd4;
+  font-size: var(--pre-size);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  break-inside: avoid;
+  font-family: "Consolas", "SFMono-Regular", "Courier New", var(--serif), monospace;
+}
+
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* ---------- 场景分隔：三点 ---------- */
+hr {
+  border: none;
+  text-align: center;
+  margin: 1.6em 0;
+  color: var(--ink-soft);
+  font-size: 9pt;
+}
+
+hr::after { content: "· · ·"; letter-spacing: 0.5em; }
+
+/* ---------- 链接 ---------- */
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 封面页（title page） ---------- */
+.cover {
+  page: cover;
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--cover-pad-top) 20mm 0;
+  text-align: center;
+}
+
+.cover .cover-title {
+  font-family: var(--serif);
+  font-size: var(--cover-title-size);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: var(--cover-title-tracking);
+  color: var(--ink);
+  margin: 0 0 8mm;
+  text-align: center;
+  string-set: book-title content(text);
+}
+
+.cover .cover-subtitle {
+  font-family: var(--serif);
+  font-size: var(--cover-subtitle-size);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin: 0;
+  text-indent: 0;
+  text-align: center;
+}
+
+.cover .cover-author {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--cover-author-bottom);
+  font-family: var(--serif);
+  font-size: var(--cover-author-size);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  margin: 0;
+  text-indent: 0;
+  text-align: center;
+}
+
+/* ---------- 目录页（参考中大社式样：无点线、章号单列） ---------- */
+.toc {
+  page: toc;
+  margin: 0;
+}
+
+.toc .toc-title {
+  font-family: var(--sans);
+  font-size: var(--toc-title-size);
+  font-weight: 500;
+  letter-spacing: var(--toc-title-tracking);
+  text-align: right;
+  color: var(--ink);
+  margin: 4mm 0 16mm;
+}
+
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc li {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--toc-item-size);
+  line-height: var(--toc-item-leading);
+}
+
+.toc li.toc-item { margin-top: var(--toc-item-gap); }
+.toc li.toc-item:first-child { margin-top: 0; }
+
+/* 目录二级标题（可选） */
+.toc li.toc-sub {
+  margin: 0;
+  padding-left: 2.4em;
+  font-size: 9.2pt;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.toc li.toc-sub a { color: var(--ink-soft); }
+
+.toc .toc-num {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--toc-num-size);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+
+.toc a {
+  display: inline;
+  color: inherit;
+  text-decoration: none;
+}
+
+.toc a::after {
+  content: "\2002" target-counter(attr(href), page);
+  font-family: var(--serif);
+}
+
+/* ---------- 脚注（vfm gcpm：页底） ---------- */
+.footnote {
+  float: footnote;
+  font-size: var(--footnote-size);
+  line-height: var(--footnote-leading);
+  text-indent: 0;
+  text-align: justify;
+  color: #2a2a24;
+}
+
+::footnote-call {
+  content: counter(footnote);
+  font-size: 0.68em;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--ink);
+}
+
+::footnote-marker {
+  content: counter(footnote) "　";
+  font-family: var(--serif);
+}
+
+@page {
+  @footnote {
+    border-top: 0.5pt solid var(--hairline);
+    padding-top: 0.55em;
+    margin-top: 0.9em;
+  }
+}
+
+.footnote-backref { display: none; }
+
+/* ---------- 图片与图注 ---------- */
+img {
+  max-width: 100%;
+  display: block;
+  margin: 1em auto;
+}
+
+figure { margin: 1.1em 0; text-align: center; break-inside: avoid; }
+
+figcaption {
+  font-family: var(--sans);
+  font-size: var(--figcaption-size);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-top: 0.5em;
+  text-align: left;
+}
+
+/* ---------- 表格 ---------- */
+table {
+  border-collapse: collapse;
+  margin: 1.2em auto;
+  font-size: var(--table-size);
+  line-height: 1.5;
+  width: auto;
+  max-width: 100%;
+  border: 0.75pt solid var(--ink);
+}
+
+table caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 0.92em;
+  color: var(--ink-soft);
+  margin-bottom: 0.5em;
+}
+
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+
+th, td {
+  padding: 0.45em 0.75em;
+  text-align: left;
+  vertical-align: middle;
+  border: 0.4pt solid #b5b3aa;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+th p, td p { text-indent: 0; margin: 0; }
+
+thead th {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 0.6pt solid var(--ink);
+  background: #f3f2ec;
+}
+
+tbody tr:nth-child(even) td { background: #faf9f5; }
+tbody tr:last-child td { border-bottom: 0.6pt solid var(--ink); }
+
+/* 尊重 Markdown / Word 的列对齐（align 属性或内联 text-align） */
+th[align="right"], td[align="right"], th[style*="text-align: right"], td[style*="text-align: right"] { text-align: right; }
+th[align="center"], td[align="center"], th[style*="text-align: center"], td[style*="text-align: center"] { text-align: center; }
+th[align="left"], td[align="left"], th[style*="text-align: left"], td[style*="text-align: left"] { text-align: left; }

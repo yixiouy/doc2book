@@ -1,0 +1,14 @@
+/* 开本预设：A5（148mm × 210mm），在 theme.css 之后加载 */
+:root {
+  --page-size: 148mm 210mm;
+  --page-w: 148mm;
+  --page-h: 210mm;
+  --margin-top: 20mm;
+  --margin-bottom: 20mm;
+  --margin-inner: 18mm;
+  --margin-outer: 16mm;
+  --h1-pad-bottom: 28mm;
+  --cover-pad-top: 52mm;
+  --cover-author-bottom: 30mm;
+  --cover-title-size: 24pt;
+}

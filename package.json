@@ -1,0 +1,31 @@
+{
+  "name": "doc2book",
+  "version": "1.0.0",
+  "description": "doc2book：Word/Markdown 排成书或论文并导出 PDF（Vivliostyle）",
+  "scripts": {
+    "build": "node scripts/build.mjs build zh",
+    "preview": "node scripts/build.mjs preview zh",
+    "build:en": "node scripts/build.mjs build en",
+    "preview:en": "node scripts/build.mjs preview en",
+    "ui": "node scripts/ui.mjs",
+    "build:paper": "node scripts/build.mjs build paper",
+    "preview:paper": "node scripts/build.mjs preview paper",
+    "site": "node scripts/sync-site.mjs && node scripts/serve-site.mjs",
+    "sync:site": "node scripts/sync-site.mjs",
+    "samples": "node scripts/build-samples.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "devDependencies": {
+    "@vivliostyle/cli": "^11.6.1",
+    "@vivliostyle/theme-academic": "^3.1.1",
+    "@vivliostyle/theme-bunko": "^3.1.1",
+    "@vivliostyle/theme-gutenberg": "^3.1.1",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.5",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "private": true
+}

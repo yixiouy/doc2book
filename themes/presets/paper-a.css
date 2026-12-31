@@ -1,0 +1,70 @@
+/* Paper 变体：经典期刊风（A4 单栏；衬线标题居中、摘要两侧缩进、页码在页眉外侧） */
+:root {
+  --body-font-size: 10.5pt;
+  --body-line-height: 1.55;
+  --title-size: 16pt;
+  --title-weight: 500;
+  --h2-size: 12pt;
+  --h3-size: 10.5pt;
+  --abstract-size: 9.5pt;
+  --abstract-leading: 1.5;
+  --abstract-inset: 14mm;
+  --margin-top: 25mm;
+  --margin-bottom: 25mm;
+  --margin-inner: 24mm;
+  --margin-outer: 24mm;
+}
+
+h1 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.02em; }
+h2 { font-family: var(--serif); font-weight: 700; }
+h3 { font-family: var(--serif); font-weight: 700; font-size: var(--h3-size); }
+
+@page {
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page :left {
+  @top-left {
+    content: counter(page);
+    font-family: var(--serif);
+    font-size: var(--folio-size);
+    color: var(--ink);
+    vertical-align: bottom;
+    padding-bottom: 6mm;
+  }
+  @top-right {
+    content: string(paper-title);
+    font-family: var(--sans);
+    font-size: var(--header-size);
+    font-weight: 500;
+    color: var(--ink-soft);
+    vertical-align: bottom;
+    padding-bottom: 6mm;
+  }
+}
+
+@page :right {
+  @top-left {
+    content: string(paper-title);
+    font-family: var(--sans);
+    font-size: var(--header-size);
+    font-weight: 500;
+    color: var(--ink-soft);
+    vertical-align: bottom;
+    padding-bottom: 6mm;
+  }
+  @top-right {
+    content: counter(page);
+    font-family: var(--serif);
+    font-size: var(--folio-size);
+    color: var(--ink);
+    vertical-align: bottom;
+    padding-bottom: 6mm;
+  }
+}
+
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}

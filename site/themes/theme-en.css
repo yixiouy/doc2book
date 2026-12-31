@@ -1,0 +1,35 @@
+/* ============================================================
+   英文书覆盖样式（在 theme.css 之后加载）
+   参考 MIT Press《The Constitution of Algorithms》实测：
+   正文 9pt / 行距 14pt（1.56）/ 两端对齐（非左对齐）/ 段首缩进约 1.33em
+   拉丁正文用 Palatino Linotype（弯引号、撇号是比例宽度）
+   ============================================================ */
+
+:root {
+  --serif: "Palatino Linotype", "Palatino", "Book Antiqua", "Noto Serif SC VF", "Noto Serif SC", serif;
+
+  --body-font-size: 9.5pt;
+  --body-line-height: 1.5;
+  --para-indent: 1.3em;
+
+  --h1-size: 14pt;
+  --h1-weight: 600;
+  --h1-pad-top: 5mm;
+  --h1-pad-bottom: 14mm;
+  --h2-size: 11pt;
+  --h3-size: 9.8pt;
+  --h4-size: 9.5pt;
+
+  --blockquote-size: 9.3pt;
+  --blockquote-leading: 1.5;
+
+  --toc-title-size: 16pt;
+  --toc-title-tracking: 0.06em;
+  --toc-item-size: 9.5pt;
+  --toc-num-size: 10pt;
+  --toc-item-leading: 1.9;
+
+  --cover-title-tracking: 0.03em;
+}
+
+html { hyphens: manual; }          /* 关闭自动断词，行末不出现连字符 */

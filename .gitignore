@@ -1,0 +1,17 @@
+# 依赖与构建中间产物
+node_modules/
+.build/
+.vivliostyle/
+.tmp-*
+assets/
+books/
+
+# 用户原稿与本地工作数据（不要提交）
+docs/*
+!docs/.gitkeep
+.workbuddy/
+
+# 输出（只保留自写样例可自行决定是否提交）
+out/*.pdf
+
+site/fonts/

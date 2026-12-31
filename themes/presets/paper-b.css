@@ -1,0 +1,61 @@
+/* Paper 变体：现代期刊风（A4 单栏；无衬线左对齐标题、摘要通栏浅底、页眉左短题右页码） */
+:root {
+  --body-font-size: 10pt;
+  --body-line-height: 1.5;
+  --title-size: 16pt;
+  --title-weight: 700;
+  --h2-size: 11pt;
+  --h3-size: 10pt;
+  --abstract-size: 9.2pt;
+  --abstract-leading: 1.5;
+  --abstract-inset: 0mm;
+  --margin-top: 22mm;
+  --margin-bottom: 20mm;
+  --margin-inner: 20mm;
+  --margin-outer: 20mm;
+}
+
+h1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: 0.01em;
+  margin-top: 4mm;
+}
+.authors { text-align: left; font-weight: 600; }
+.affiliation { text-align: left; }
+.abstract {
+  background: #f4f3ee;
+  padding: 0.9em 1em;
+  margin-left: 0;
+  margin-right: 0;
+}
+.keywords { margin-left: 0; margin-right: 0; }
+
+@page {
+  @top-center { content: none; }
+  @top-left {
+    content: string(paper-title);
+    font-family: var(--sans);
+    font-size: var(--header-size);
+    font-weight: 500;
+    color: var(--ink-soft);
+    vertical-align: bottom;
+    padding-bottom: 6mm;
+  }
+  @top-right {
+    content: counter(page);
+    font-family: var(--sans);
+    font-size: var(--folio-size);
+    font-weight: 500;
+    color: var(--ink);
+    vertical-align: bottom;
+    padding-bottom: 6mm;
+  }
+  @bottom-center { content: none; }
+}
+
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>doc2book · Word 排成书</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="panel">
+  <div class="brand">
+    <div class="brand-top">
+      <h1>doc2book</h1>
+      <div class="ui-lang" id="uiLang">
+        <button type="button" class="lang-btn active" data-uilang="zh">中文</button>
+        <button type="button" class="lang-btn" data-uilang="en">EN</button>
+      </div>
+    </div>
+    <p class="sub" data-i18n="subtitle">把 Word / Markdown 排成书，预览后导出 PDF</p>
+  </div>
+
+  <details class="sec" open>
+    <summary data-i18n="secFiles">文件</summary>
+    <div class="sec-body">
+      <div class="drop" id="drop">
+        <span data-i18n-html="dropHtml"><strong>拖入 .docx / .md</strong>，或点击选择</span>
+        <input type="file" id="file" accept=".docx,.md,.markdown,.txt" hidden>
+      </div>
+      <div class="file" id="fileName" data-i18n="noFile">尚未选择文件</div>
+    </div>
+  </details>
+
+  <details class="sec" open>
+    <summary data-i18n="secLayout">版式</summary>
+    <div class="sec-body">
+      <label data-i18n="themeLabel">主题 / 开本</label>
+      <select id="theme">
+        <option value="book-6x9" data-i18n="themeBook69">书 · 6×9（默认）</option>
+        <option value="book-a5" data-i18n="themeBookA5">书 · A5</option>
+        <option value="book-b5" data-i18n="themeBookB5">书 · B5</option>
+        <option value="paper" data-i18n="themePaper">论文 · 阅读版（默认）</option>
+        <option value="paper-a" data-i18n="themePaperA">论文 · 经典期刊风（衬线标题居中）</option>
+        <option value="paper-b" data-i18n="themePaperB">论文 · 现代期刊风（无衬线标题左对齐）</option>
+      </select>
+
+      <div class="row2">
+        <div>
+          <label data-i18n="langLabel">语言 / 版式</label>
+          <select id="lang">
+            <option value="zh" data-i18n="langZh">中文</option>
+            <option value="en" data-i18n="langEn">English</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="footnoteLabel">脚注方式</label>
+          <select id="footnoteMode">
+            <option value="footnote" data-i18n="fnFootnote">页底脚注</option>
+            <option value="endnote" data-i18n="fnEndnote">文末尾注</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bookFields">
+        <div class="row2">
+          <div><label data-i18n="titleLabel">主标题（留空用文件名）</label><input type="text" id="title" placeholder="主标题" data-i18n-placeholder="titlePlaceholder"></div>
+          <div><label data-i18n="subtitleLabel">副标题（可留空）</label><input type="text" id="subtitle" placeholder="副标题" data-i18n-placeholder="subtitlePlaceholder"></div>
+        </div>
+        <label data-i18n="authorLabel">作者（可留空）</label>
+        <input type="text" id="author" placeholder="作者" data-i18n-placeholder="authorPlaceholder">
+        <div class="checks" id="bookChecks">
+          <label><input type="checkbox" id="showCover" checked> <span data-i18n="showCover">封面</span></label>
+          <label><input type="checkbox" id="showToc" checked> <span data-i18n="showToc">目录</span></label>
+          <label><input type="checkbox" id="tocLevel2"> <span data-i18n="tocLevel2">目录包含二级标题</span></label>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="showHeader" checked> <span data-i18n="showHeader">页眉（每页标题）</span></label>
+        <label><input type="checkbox" id="showFolio" checked> <span data-i18n="showFolio">页码</span></label>
+      </div>
+
+      <div id="headerModeRow">
+        <label data-i18n="headerModeLabel">页眉内容</label>
+        <select id="headerMode">
+          <option value="chapter-chapter" data-i18n="headerModeCC">奇偶页都用章名（默认）</option>
+          <option value="book-chapter" data-i18n="headerModeBC">偶数页主标题 / 奇数页章名</option>
+          <option value="book-book" data-i18n="headerModeBB">奇偶页都用主标题</option>
+        </select>
+        <p class="field-hint" id="headerModeHint"></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" open>
+    <summary data-i18n="secFonts">字体</summary>
+    <div class="sec-body">
+      <div class="row2">
+        <div><label data-i18n="bodyFontCjkLabel">正文中文字体</label>
+          <select id="bodyFontCjk">
+          <option value="noto-serif" data-i18n="fontNotoSerif">思源宋体 Noto Serif SC</option>
+          <option value="noto-sans" data-i18n="fontNotoSans">思源黑体 Noto Sans SC</option>
+          <option value="wenkai" data-i18n="fontWenkai">霞鹜文楷 LXGW WenKai</option>
+          <option value="simsun" data-i18n="fontSimsun">系统宋体 SimSun</option>
+          <option value="kaiti" data-i18n="fontKaiti">系统楷体 KaiTi</option>
+          </select>
+        </div>
+        <div><label data-i18n="bodyFontLatinLabel">正文西文字体</label>
+          <select id="bodyFontLatin">
+          <option value="palatino" data-i18n="fontPalatino">Palatino</option>
+          <option value="georgia" data-i18n="fontGeorgia">Georgia</option>
+          <option value="times" data-i18n="fontTimes">Times New Roman</option>
+          <option value="gillsans" data-i18n="fontGillSans">Gill Sans MT</option>
+          <option value="segoe" data-i18n="fontSegoe">Segoe UI</option>
+          <option value="franklin" data-i18n="fontFranklin">Franklin Gothic</option>
+          <option value="baskerville" data-i18n="fontBaskerville">Baskerville Old Face</option>
+          <option value="garamond" data-i18n="fontGaramond">Garamond</option>
+          <option value="perpetua" data-i18n="fontPerpetua">Perpetua</option>
+          <option value="century" data-i18n="fontCentury">Century Schoolbook</option>
+          <option value="cambria" data-i18n="fontCambria">Cambria</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" class="custom-font" id="bodyFontCustom" placeholder="或输入自定义字体名，如 Source Han Serif SC" data-i18n-placeholder="customFontPh">
+
+      <div class="row2">
+        <div><label data-i18n="headFontCjkLabel">标题中文字体</label>
+          <select id="headFontCjk">
+          <option value="noto-serif" data-i18n="fontNotoSerif">思源宋体 Noto Serif SC</option>
+          <option value="noto-sans" data-i18n="fontNotoSans">思源黑体 Noto Sans SC</option>
+          <option value="wenkai" data-i18n="fontWenkai">霞鹜文楷 LXGW WenKai</option>
+          <option value="simsun" data-i18n="fontSimsun">系统宋体 SimSun</option>
+          <option value="kaiti" data-i18n="fontKaiti">系统楷体 KaiTi</option>
+          </select>
+        </div>
+        <div><label data-i18n="headFontLatinLabel">标题西文字体</label>
+          <select id="headFontLatin">
+          <option value="palatino" data-i18n="fontPalatino">Palatino</option>
+          <option value="georgia" data-i18n="fontGeorgia">Georgia</option>
+          <option value="times" data-i18n="fontTimes">Times New Roman</option>
+          <option value="gillsans" data-i18n="fontGillSans">Gill Sans MT</option>
+          <option value="segoe" data-i18n="fontSegoe">Segoe UI</option>
+          <option value="franklin" data-i18n="fontFranklin">Franklin Gothic</option>
+          <option value="baskerville" data-i18n="fontBaskerville">Baskerville Old Face</option>
+          <option value="garamond" data-i18n="fontGaramond">Garamond</option>
+          <option value="perpetua" data-i18n="fontPerpetua">Perpetua</option>
+          <option value="century" data-i18n="fontCentury">Century Schoolbook</option>
+          <option value="cambria" data-i18n="fontCambria">Cambria</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" class="custom-font" id="headFontCustom" placeholder="或输入自定义字体名" data-i18n-placeholder="customFontPhShort">
+
+      <div class="row2">
+        <div><label data-i18n="quoteFontCjkLabel">引用中文字体</label>
+          <select id="quoteFontCjk">
+            <option value="inherit" data-i18n="fontInherit">与正文相同</option>
+          <option value="noto-serif" data-i18n="fontNotoSerif">思源宋体 Noto Serif SC</option>
+          <option value="noto-sans" data-i18n="fontNotoSans">思源黑体 Noto Sans SC</option>
+          <option value="wenkai" data-i18n="fontWenkai">霞鹜文楷 LXGW WenKai</option>
+          <option value="simsun" data-i18n="fontSimsun">系统宋体 SimSun</option>
+          <option value="kaiti" data-i18n="fontKaiti">系统楷体 KaiTi</option>
+          </select>
+        </div>
+        <div><label data-i18n="quoteFontLatinLabel">引用西文字体</label>
+          <select id="quoteFontLatin">
+            <option value="inherit" data-i18n="fontInherit">与正文相同</option>
+          <option value="palatino" data-i18n="fontPalatino">Palatino</option>
+          <option value="georgia" data-i18n="fontGeorgia">Georgia</option>
+          <option value="times" data-i18n="fontTimes">Times New Roman</option>
+          <option value="gillsans" data-i18n="fontGillSans">Gill Sans MT</option>
+          <option value="segoe" data-i18n="fontSegoe">Segoe UI</option>
+          <option value="franklin" data-i18n="fontFranklin">Franklin Gothic</option>
+          <option value="baskerville" data-i18n="fontBaskerville">Baskerville Old Face</option>
+          <option value="garamond" data-i18n="fontGaramond">Garamond</option>
+          <option value="perpetua" data-i18n="fontPerpetua">Perpetua</option>
+          <option value="century" data-i18n="fontCentury">Century Schoolbook</option>
+          <option value="cambria" data-i18n="fontCambria">Cambria</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" class="custom-font" id="quoteFontCustom" placeholder="或输入自定义字体名" data-i18n-placeholder="customFontPhShort">
+
+      <div class="checks">
+        <label><input type="checkbox" id="cjkOverride"> <span data-i18n="cjkOverride">中文字体覆盖西文字形</span></label>
+      </div>
+      <p class="field-hint" data-i18n="cjkOverrideHint">默认西文字体优先：拉丁字母用西文字体，汉字用中文字体。勾选后中文字体排在前，拉丁字母也改用中文字体自带的西文字形。</p>
+
+      <div class="row2">
+        <div><label data-i18n="headWeightLabel">标题字重</label>
+          <select id="headWeight">
+            <option value="400" data-i18n="weight400">400 常规</option>
+            <option value="500" data-i18n="weight500">500 中等</option>
+            <option value="600" data-i18n="weight600">600 半粗</option>
+            <option value="700" data-i18n="weight700">700 粗体</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" open>
+    <summary data-i18n="secSize">字号与间距</summary>
+    <div class="sec-body">
+      <div class="row2">
+        <div><label data-i18n="sizeLabel">正文字号 (pt)</label><input type="number" id="fontSize" step="0.5" min="7" max="16"></div>
+        <div><label data-i18n="lineHeightLabel">行高</label><input type="number" id="lineHeight" step="0.02" min="1.1" max="2.4"></div>
+      </div>
+      <div class="row2">
+        <div><label data-i18n="indentLabel">首行缩进 (em)</label><input type="number" id="indent" step="0.1" min="0" max="4"></div>
+        <div><label id="titleSizeLabel" data-i18n="chapterTitleSizeLabel">章标题字号 (pt)</label><input type="number" id="titleSize" step="0.5" min="8" max="36"></div>
+      </div>
+      <div class="row2">
+        <div><label data-i18n="alignLabel">对齐方式</label>
+          <select id="align">
+            <option value="justify" data-i18n="alignJustify">两端对齐</option>
+            <option value="left" data-i18n="alignLeft">左对齐</option>
+          </select>
+        </div>
+        <div><label data-i18n="hyphenLabel">自动断词（连字符）</label>
+          <select id="autoHyphen">
+            <option value="off" data-i18n="hyphenOff">关闭</option>
+            <option value="on" data-i18n="hyphenOn">开启（英文）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sec" open>
+    <summary data-i18n="secMargins">页边距</summary>
+    <div class="sec-body">
+      <div class="row2">
+        <div><label data-i18n="marginTop">上 (mm)</label><input type="number" id="mt" step="1" min="8" max="60"></div>
+        <div><label data-i18n="marginBottom">下 (mm)</label><input type="number" id="mb" step="1" min="8" max="60"></div>
+      </div>
+      <div class="row2">
+        <div><label data-i18n="marginInner">订口 / 左 (mm)</label><input type="number" id="mi" step="1" min="8" max="60"></div>
+        <div><label data-i18n="marginOuter">切口 / 右 (mm)</label><input type="number" id="mo" step="1" min="8" max="60"></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="actions">
+    <label class="inline-check"><input type="checkbox" id="autoPreview" checked> <span data-i18n="autoPreview">自动预览</span></label>
+    <button id="manualPreview" class="ghost" disabled data-i18n="previewNow">手动预览</button>
+    <button id="export" disabled data-i18n="exportPdf">导出 PDF</button>
+    <button id="exportMd" class="ghost" disabled data-i18n="exportMd">导出 Markdown</button>
+  </div>
+  <p class="status" id="status" data-i18n="statusChooseFile">先选一个文件</p>
+  <p class="hint" id="hint"></p>
+</aside>
+<button id="sidebarToggle" class="sidebar-toggle" title="收起侧边栏" aria-label="收起侧边栏">‹</button>
+
+<main class="stage">
+  <iframe id="viewer" title="Preview"></iframe>
+  <div class="empty" id="empty" data-i18n="emptyHint">← 上传 Word 或 Markdown 文件开始</div>
+</main>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/mammoth.min.js"></script>
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/turndown.js"></script>
+<script src="vendor/turndown-plugin-gfm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
