@@ -2,16 +2,15 @@
 
 [中文](#中文) · [English](#english) · [预览 / Preview](#preview)
 
-<a id="preview"></a>
-## 预览 / Preview
+## <a id="preview"></a>预览 / Preview
 
 输入是一份 `.docx` 或 `.md` 文档，输出是套用书籍或论文主题排好版的 PDF（网页版也可以导出 Markdown）。Input: a `.docx` or `.md` document. Output: a PDF typeset in a book or paper theme (the web version can also export Markdown).
 
 以下截图取自英文书样例 PDF（`out/book-en.pdf`）：封面与第二章首页。中文书样例内容相同，只是按中文主题排版。
 
-| 封面 Cover | 第二章 Chapter 2 |
-|---|---|
-| <img src="screenshots/book-en-cover.png" width="300" alt="English book cover"> | <img src="screenshots/book-en-chapter.png" width="300" alt="English book chapter 2 opening"> |
+| 封面 Cover                                             | 第二章 Chapter 2                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------------ |
+| ![English book cover](screenshots/book-en-cover.png) | ![English book chapter 2 opening](screenshots/book-en-chapter.png) |
 
 ## 中文
 
@@ -46,7 +45,7 @@ npm run site
 - **预览与导出**：实时预览并保留当前页码；支持「自动预览 / 手动预览」；可导出 PDF 或导出 Markdown（脚注会写成 `[^1]`，方便继续修改）。
 - **界面**：中英文切换；侧边栏可折叠、可收起，状态会记住。
 
-**导出 PDF 用的是浏览器打印**：在打印对话框里选「另存为 PDF」，**边距选「默认」并取消「页眉和页脚」**，否则会多出浏览器加的字样。默认文件名是「作者 - 主标题」（没有作者时只用主标题）。如果不想每次设置打印参数，用下面的本地版。
+**导出 PDF 用的是浏览器打印**：纸张大小不用选——每个主题已经用 CSS 声明了纸的尺寸，Chrome / Edge 的打印对话框会自动采用并锁定纸张选项。在打印对话框里选「另存为 PDF」，**边距选「默认」并取消「页眉和页脚」**，否则会多出浏览器加的字样。默认文件名是「作者 - 主标题」（没有作者时只用主标题）。如果不想每次设置打印参数，用下面的本地版。
 
 ### 本地版
 
@@ -163,7 +162,7 @@ Main features:
 - **Preview and export**: real-time preview that keeps the current page; auto-preview and manual-preview modes; export PDF or export Markdown (footnotes become `[^1]` so you can keep editing).
 - **Interface**: Chinese / English UI switch; collapsible sections and a sidebar you can hide; the state is remembered.
 
-**PDF export uses browser printing**: in the print dialog choose “Save as PDF”, **set margins to “Default” and turn off “Headers and footers”**, otherwise the browser adds its own text. The default filename is “Author - Main title” (just the main title when there is no author). If you would rather avoid setting print options every time, use the local version below.
+**PDF export uses browser printing**: you don't need to pick a paper size — each theme declares the sheet size in CSS, and Chrome / Edge adopt and lock it automatically in the print dialog. In the print dialog choose “Save as PDF”, **set margins to “Default” and turn off “Headers and footers”**, otherwise the browser adds its own text. The default filename is “Author - Main title” (just the main title when there is no author). If you would rather avoid setting print options every time, use the local version below.
 
 ### Local version
 
@@ -225,6 +224,7 @@ doc2book/
 ├─ screenshots/ README screenshots
 └─ LICENSE / THIRD_PARTY_NOTICES.md
 ```
+
 
 ### Known limitations
 
