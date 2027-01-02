@@ -49,6 +49,7 @@ const I18N = {
     statusNoH1: '已加载，但没识别到一级标题：请确认 Word 用了“标题 1”样式或设置了大纲级别，或导出 Markdown 后手动加 #',
     statusParseFailed: '解析失败：{msg}', statusError: '出错：{msg}',
     statusPrinting: '正在调用打印：目标选“另存为 PDF”；纸张大小已按主题自动设定，无需更改；边距选“默认”，并取消“页眉和页脚”',
+    statusPrintClosed: '打印对话框已关闭：若已点“保存”，PDF 已保存到所选位置；若取消了则没有生成文件',
     statusPrintFailed: '打印失败：{msg}',
     statusExported: '已导出 {name}：可手工加 > 引用、[^1] 脚注、# 标题后再拖回来排版',
     emptyHint: '← 上传 Word 或 Markdown 文件开始',
@@ -98,6 +99,7 @@ const I18N = {
     statusNoH1: 'Loaded, but no level-1 heading was found: use Word’s “Heading 1” style or set an outline level, or export Markdown and add # manually',
     statusParseFailed: 'Parsing failed: {msg}', statusError: 'Error: {msg}',
     statusPrinting: 'Opening print dialog: choose “Save as PDF”; the paper size follows the theme automatically; set margins to “Default” and turn off “Headers and footers”',
+    statusPrintClosed: 'Print dialog closed: the PDF is saved if you clicked “Save” (no file if you cancelled)',
     statusPrintFailed: 'Print failed: {msg}',
     statusExported: 'Exported {name}: edit it to add > quotes, [^1] footnotes, # headings, then drop it back',
     emptyHint: '← Upload a Word or Markdown file to start',
@@ -838,13 +840,19 @@ $('export').onclick = () => {
   let oldViewer = '';
   try { oldViewer = w.document.title; w.document.title = name; } catch (e) {}
   document.title = name;
-  const restore = () => {
+  // 标题保持为书名直到打印对话框关闭：Chrome 在保存 PDF 时才把
+  // 文档标题写入 PDF 元数据，过早还原会导致 PDF 标题变成页面标题
+  let done = false;
+  const restore = (closed) => {
+    if (done) return;
+    done = true;
     document.title = oldTop;
     try { if (w.document) w.document.title = oldViewer; } catch (e) {}
+    if (closed) setStatusKey('statusPrintClosed');
   };
-  window.addEventListener('afterprint', restore, { once: true });
-  try { w.focus(); w.print(); } catch (e) { restore(); setStatusKey('statusPrintFailed', true, { msg: e.message }); }
-  setTimeout(restore, 2000);
+  window.addEventListener('afterprint', () => restore(true), { once: true });
+  try { w.addEventListener('afterprint', () => restore(true), { once: true }); } catch (e) {}
+  try { w.focus(); w.print(); } catch (e) { restore(false); setStatusKey('statusPrintFailed', true, { msg: e.message }); }
 };
 $('exportMd').onclick = exportMarkdown;
 $('manualPreview').onclick = () => previewNow();
